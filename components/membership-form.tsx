@@ -17,12 +17,8 @@ const membershipSchema = z.object({
   placeOfBirth: z.string().min(2, "Place of birth is required"),
   dateOfBirth: z.string().min(1, "Date of birth is required"),
   nationality: z.string().min(2, "Nationality is required"),
-  gender: z.enum(["male", "female", "others"], {
-    required_error: "Please select a gender",
-  }),
-  membershipType: z.enum(["regular", "vip", "vvip"], {
-    required_error: "Please select a membership type",
-  }),
+  gender: z.enum(["male", "female", "others"]),
+  membershipType: z.enum(["regular", "vip", "vvip"]),
   signature: z.string().min(2, "Signature is required"),
   date: z.string().min(1, "Date is required"),
   termsAccepted: z.boolean().refine((val) => val === true, {
