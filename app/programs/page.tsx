@@ -6,7 +6,7 @@ import { Home, GraduationCap, Stethoscope, Palette, Users, Heart, Clock, CheckCi
 import Link from "next/link"
 
 export const metadata = {
-  title: "Our Programs - Hope Haven Children's Home",
+  title: "Our Programs - Cainsfundation",
   description:
     "Discover our comprehensive programs including shelter, education, healthcare, arts, and life skills training for children in need.",
 }
@@ -19,7 +19,7 @@ const programs = [
     subtitle: "Safe Haven for Every Child",
     description:
       "Our residential program provides 24/7 care in a loving, family-like environment where children feel safe, valued, and supported.",
-    image: "/program-shelter-children-dining-together--family-atmosphere.jpg",
+    image: "https://images.unsplash.com/photo-1544027993-37dbfe43562a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     stats: {
       current: "45 children currently housed",
       capacity: "60 bed capacity",
@@ -45,7 +45,7 @@ const programs = [
     subtitle: "Building Bright Futures",
     description:
       "Comprehensive educational support including schooling, tutoring, scholarships, and specialized learning programs tailored to each child's needs.",
-    image: "/program-education-children-studying--classroom-setting.jpg",
+    image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     stats: {
       current: "100% graduation rate",
       capacity: "180 students graduated",
@@ -71,7 +71,7 @@ const programs = [
     subtitle: "Comprehensive Wellness Care",
     description:
       "Complete healthcare services including regular checkups, mental health support, emergency care, and specialized medical treatments.",
-    image: "/program-healthcare-doctor-with-child--medical-checkup.jpg",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     stats: {
       current: "1,200+ checkups annually",
       capacity: "24/7 medical support",
@@ -97,7 +97,7 @@ const programs = [
     subtitle: "Creative Expression & Growth",
     description:
       "Creative programs including music, art, sports, and cultural activities that help children discover their talents and build confidence.",
-    image: "/program-arts-children-painting--creative-activity.jpg",
+    image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     stats: {
       current: "15 scholarship winners",
       capacity: "8 different programs",
@@ -123,7 +123,7 @@ const programs = [
     subtitle: "Preparing for Independence",
     description:
       "Comprehensive life skills and vocational training programs that prepare older children for successful independent living and career development.",
-    image: "/program-life-skills-teenagers-cooking--practical-training.jpg",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     stats: {
       current: "95% successful transitions",
       capacity: "25 teens in program",
@@ -228,7 +228,7 @@ export default function ProgramsPage() {
                     {/* Image */}
                     <div className={!isEven ? "lg:col-start-1 lg:row-start-1" : ""}>
                       <img
-                        src={program.image || "/placeholder.svg"}
+                        src={program.image || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"}
                         alt={`${program.title} program at Hope Haven`}
                         className="w-full h-[400px] object-cover rounded-2xl shadow-lg"
                       />

@@ -13,8 +13,8 @@ export function Navigation() {
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
     { href: "/programs", label: "Our Programs" },
-    { href: "/stories", label: "Children's Stories" },
-    { href: "/get-involved", label: "Get Involved" },
+    { href: "/fans", label: "Fans" },
+    // { href: "/get-involved", label: "Get Involved" },
     { href: "/contact", label: "Contact" },
   ]
 
@@ -27,7 +27,7 @@ export function Navigation() {
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary">
               <Heart className="h-5 w-5 text-primary-foreground" />
             </div>
-            <span className="text-xl font-bold text-foreground">Hope Haven</span>
+            <span className="text-xl font-bold text-foreground">Cainsfundation</span>
           </Link>
 
           {/* Desktop Navigation */}

@@ -6,7 +6,7 @@ export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-background via-secondary/20 to-accent/30">
       {/* Background Pattern */}
-      <div className="absolute inset-0 bg-[url('/subtle-pattern-background.png')] opacity-5"></div>
+      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] opacity-5 bg-cover bg-center"></div>
       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-hope/10 to-compassion/5"></div>
 
       <div className="container mx-auto px-4 py-16 md:py-24 relative">
@@ -24,7 +24,7 @@ export function HeroSection() {
               </h1>
 
               <p className="text-xl text-muted-foreground text-pretty leading-relaxed">
-                At Hope Haven Children's Home, we provide shelter, education, healthcare, and most importantly, love to
+                At Cainsfundation, we provide shelter, education, healthcare, and most importantly, love to
                 children who need it most. Together, we can transform young lives and build a better tomorrow.
               </p>
             </div>
@@ -58,7 +58,7 @@ export function HeroSection() {
                 size="lg"
                 className="text-lg px-8 glass-subtle hover:glass-card transition-all duration-300 bg-transparent"
               >
-                <Link href="/stories">Learn Our Story</Link>
+                <Link href="/fans">Join Our Fan Community</Link>
               </Button>
             </div>
 
@@ -84,8 +84,8 @@ export function HeroSection() {
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <img
-                src="/happy-children-playing-at-orphanage--warm-lighting.jpg"
-                alt="Happy children at Hope Haven Children's Home"
+                src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80"
+                alt="Happy children at Cainsfundation"
                 className="w-full h-[600px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>

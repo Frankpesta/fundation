@@ -7,7 +7,7 @@ import { FileText, Download, ExternalLink, BookOpen, Users, Heart, Shield, Phone
 import Link from "next/link"
 
 export const metadata = {
-  title: "Resources - Hope Haven Children's Home",
+  title: "Resources - Cainsfundation",
   description:
     "Access helpful resources including annual reports, child welfare information, parenting guides, and support services.",
 }

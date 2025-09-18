@@ -8,8 +8,8 @@ const stories = [
     name: "Sarah M.",
     age: "Now 22",
     story: "Came to us at age 8, graduated with honors, now studying medicine at university.",
-    quote: "Hope Haven didn't just give me shelter, they gave me a future I never thought possible.",
-    image: "/young-woman-graduate-smiling--professional-photo.jpg",
+    quote: "Cainsfundationdidn't just give me shelter, they gave me a future I never thought possible.",
+    image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     achievement: "Medical Student",
   },
   {
@@ -17,15 +17,15 @@ const stories = [
     age: "Now 19",
     story: "Arrived as a shy 10-year-old, discovered his passion for technology and coding.",
     quote: "The mentorship program here helped me find my calling. Now I'm building apps to help other kids.",
-    image: "/young-man-with-laptop-coding--confident-smile.jpg",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     achievement: "Software Developer",
   },
   {
     name: "Emma L.",
     age: "Now 16",
     story: "Found her voice through our arts program, now leads the children's choir.",
-    quote: "Music saved my life, and Hope Haven gave me the stage to shine.",
-    image: "/teenage-girl-singing--joyful-expression--music-not.jpg",
+    quote: "Music saved my life, and Cainsfundationgave me the stage to shine.",
+    image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     achievement: "Music Scholarship Winner",
   },
 ]
@@ -49,7 +49,7 @@ export function FeaturedStories() {
             <GlassCard key={index} className="overflow-hidden">
               <div className="relative">
                 <img
-                  src={story.image || "/placeholder.svg"}
+                  src={story.image || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80"}
                   alt={`${story.name} - ${story.achievement}`}
                   className="w-full h-64 object-cover"
                 />
