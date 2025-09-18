@@ -12,7 +12,7 @@ export function Footer() {
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary">
                 <Heart className="h-5 w-5 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold">Hope Haven</span>
+              <span className="text-xl font-bold">Cainsfundation</span>
             </Link>
             <p className="text-muted-foreground text-pretty">
               Transforming lives through love, care, and opportunity. Every child deserves a bright future.
@@ -131,7 +131,7 @@ export function Footer() {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-muted-foreground text-sm">
-          <p>&copy; 2024 Hope Haven Children's Home. All rights reserved. | Privacy Policy | Terms of Service</p>
+          <p>&copy; 2024 Cainsfundation. All rights reserved. | Privacy Policy | Terms of Service</p>
         </div>
       </div>
     </footer>

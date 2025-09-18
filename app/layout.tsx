@@ -15,13 +15,13 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "Hope Haven Children's Home - Transforming Lives Through Love and Care",
+  title: "Cainsfundation - Transforming Lives Through Love and Care",
   description:
     "Dedicated to providing shelter, education, healthcare, and hope to children in need. Join us in making a difference in young lives.",
   keywords: ["children", "charity", "NGO", "donation", "child welfare", "education", "healthcare"],
-  authors: [{ name: "Hope Haven Children's Home" }],
+  authors: [{ name: "Cainsfundation" }],
   openGraph: {
-    title: "Hope Haven Children's Home",
+    title: "Cainsfundation",
     description: "Transforming lives through love and care",
     type: "website",
   },

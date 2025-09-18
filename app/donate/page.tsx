@@ -5,7 +5,7 @@ import { PaymentInfo } from "@/components/payment-info"
 import { Footer } from "@/components/footer"
 
 export const metadata = {
-  title: "Donate - Hope Haven Children's Home",
+  title: "Donate - Cainsfundation",
   description: "Make a difference in a child's life. Your donation provides shelter, education, healthcare, and hope.",
 }
 

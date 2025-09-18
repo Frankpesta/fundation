@@ -8,9 +8,9 @@ import { Label } from "@/components/ui/label"
 import { MapPin, Phone, Mail, Clock, MessageSquare, Heart, Send } from "lucide-react"
 
 export const metadata = {
-  title: "Contact Us - Hope Haven Children's Home",
+  title: "Contact Us - Cainsfundation",
   description:
-    "Get in touch with Hope Haven Children's Home. Find our location, contact information, and send us a message.",
+    "Get in touch with Cainsfundation. Find our location, contact information, and send us a message.",
 }
 
 const contactInfo = [
@@ -73,7 +73,7 @@ export default function ContactPage() {
       <main>
         {/* Hero Section */}
         <section className="py-16 md:py-24 bg-gradient-to-br from-primary/10 via-hope/5 to-compassion/10 relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('/subtle-pattern-background.png')] opacity-5"></div>
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80')] opacity-5 bg-cover bg-center"></div>
           <div className="container mx-auto px-4 text-center relative">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
               Get in <span className="text-primary">Touch</span>

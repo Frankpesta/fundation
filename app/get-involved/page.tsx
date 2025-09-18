@@ -7,7 +7,7 @@ import { Users, Heart, Clock, Calendar, HandHeart, GraduationCap, Palette, Home,
 import Link from "next/link"
 
 export const metadata = {
-  title: "Get Involved - Hope Haven Children's Home",
+  title: "Get Involved - Cainsfundation",
   description:
     "Join our mission to transform children's lives. Discover volunteer opportunities, internships, and ways to make a difference.",
 }
