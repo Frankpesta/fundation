@@ -2,10 +2,9 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { CardContent, CardHeader, CardTitle, GlassCard, GlassCardStrong } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { MapPin, Phone, Mail, Clock, MessageSquare, Heart, Send } from "lucide-react"
+import { MapPin, Phone, Mail, Clock, Heart } from "lucide-react"
+import { ContactForm } from "@/components/contact-form"
+import { GoogleMap } from "@/components/google-map"
 
 export const metadata = {
   title: "Contact Us - Cainsfundation",
@@ -31,7 +30,7 @@ const contactInfo = [
   {
     icon: Mail,
     title: "Email Us",
-    details: ["info@hopehavenchildren.org", "donations@hopehavenchildren.org", "volunteer@hopehavenchildren.org"],
+    details: ["info@cainsfoundation.com", "donations@cainsfoundation.com", "volunteer@cainsfoundation.com"],
     color: "text-trust",
     bgColor: "bg-trust/10",
   },
@@ -47,22 +46,22 @@ const contactInfo = [
 const departments = [
   {
     name: "General Inquiries",
-    email: "info@hopehavenchildren.org",
+    email: "info@cainsfoundation.com",
     description: "Questions about our programs, services, or general information",
   },
   {
     name: "Donations & Fundraising",
-    email: "donations@hopehavenchildren.org",
+    email: "donations@cainsfoundation.com",
     description: "Support our mission through donations or fundraising partnerships",
   },
   {
     name: "Volunteer Opportunities",
-    email: "volunteer@hopehavenchildren.org",
+    email: "volunteer@cainsfoundation.com",
     description: "Join our team of dedicated volunteers making a difference",
   },
   {
     name: "Media & Press",
-    email: "media@hopehavenchildren.org",
+    email: "media@cainsfoundation.com",
     description: "Press inquiries, interviews, and media partnerships",
   },
 ]
@@ -116,58 +115,7 @@ export default function ContactPage() {
 
             <div className="grid lg:grid-cols-2 gap-12">
               {/* Contact Form */}
-              <GlassCardStrong>
-                <CardHeader>
-                  <CardTitle className="flex items-center space-x-2">
-                    <MessageSquare className="h-5 w-5 text-primary" />
-                    <span>Send Us a Message</span>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <form className="space-y-6">
-                    <div className="grid md:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="firstName">First Name *</Label>
-                        <Input id="firstName" placeholder="Your first name" required />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="lastName">Last Name *</Label>
-                        <Input id="lastName" placeholder="Your last name" required />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="email">Email Address *</Label>
-                      <Input id="email" type="email" placeholder="your.email@example.com" required />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="phone">Phone Number</Label>
-                      <Input id="phone" type="tel" placeholder="(555) 123-4567" />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="subject">Subject *</Label>
-                      <Input id="subject" placeholder="What is this regarding?" required />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Message *</Label>
-                      <Textarea
-                        id="message"
-                        placeholder="Tell us how we can help you..."
-                        className="min-h-[120px]"
-                        required
-                      />
-                    </div>
-
-                    <Button type="submit" className="w-full" size="lg">
-                      <Send className="mr-2 h-4 w-4" />
-                      Send Message
-                    </Button>
-                  </form>
-                </CardContent>
-              </GlassCardStrong>
+              <ContactForm />
 
               {/* Department Contacts */}
               <div className="space-y-6">
@@ -221,13 +169,12 @@ export default function ContactPage() {
 
             <div className="grid lg:grid-cols-3 gap-8">
               <div className="lg:col-span-2">
-                {/* Placeholder for map - in a real implementation, you'd use Google Maps or similar */}
-                <div className="w-full h-[400px] glass-card rounded-lg flex items-center justify-center">
-                  <div className="text-center">
-                    <MapPin className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                    <p className="text-muted-foreground">Interactive map would be embedded here</p>
-                    <p className="text-sm text-muted-foreground mt-2">123 Hope Street, Compassion City, CC 12345</p>
-                  </div>
+                <div className="glass-card rounded-lg overflow-hidden">
+                  <GoogleMap 
+                    center={{ lat: 40.7128, lng: -74.0060 }} // Update with actual coordinates
+                    zoom={15}
+                    className="w-full h-[400px]"
+                  />
                 </div>
               </div>
 

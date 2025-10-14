@@ -1,14 +1,15 @@
 import type React from "react"
 import type { Metadata } from "next"
 
-import { Inter } from "next/font/google"
+import { Manrope } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 import "./globals.css"
 import { Suspense } from "react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
+import { Toaster } from "sonner"
 
-const inter = Inter({
+const inter = Manrope({
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
@@ -39,7 +40,21 @@ export default function RootLayout({
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
             <Navigation />
             {children}
-           <Footer />
+            <Footer />
+            <Toaster 
+              position="top-right"
+              expand={true}
+              richColors={true}
+              closeButton={true}
+              duration={5000}
+              toastOptions={{
+                style: {
+                  background: 'hsl(var(--background))',
+                  border: '1px solid hsl(var(--border))',
+                  color: 'hsl(var(--foreground))',
+                },
+              }}
+            />
           </ThemeProvider>
         </Suspense>
       </body>

@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Shield, CreditCard, Smartphone, Building, Clock } from "lucide-react"
+import { Shield, CreditCard, Smartphone, Building, Clock, DollarSign, Coins } from "lucide-react"
 
 export function PaymentInfo() {
   return (
@@ -66,6 +66,26 @@ export function PaymentInfo() {
               <Shield className="h-5 w-5 text-muted-foreground" />
               <span className="text-sm">PayPal</span>
             </div>
+            <div className="flex items-center space-x-2 p-3 border rounded-lg">
+              <DollarSign className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm">CashApp</span>
+            </div>
+            <div className="flex items-center space-x-2 p-3 border rounded-lg">
+              <Coins className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm">Bitcoin (BTC)</span>
+            </div>
+            <div className="flex items-center space-x-2 p-3 border rounded-lg">
+              <Coins className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm">USDT</span>
+            </div>
+            <div className="flex items-center space-x-2 p-3 border rounded-lg">
+              <Coins className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm">Ethereum (ETH)</span>
+            </div>
+            <div className="flex items-center space-x-2 p-3 border rounded-lg">
+              <Coins className="h-5 w-5 text-muted-foreground" />
+              <span className="text-sm">BNB</span>
+            </div>
           </div>
         </div>
 
@@ -89,7 +109,7 @@ export function PaymentInfo() {
           <p className="text-sm">
             <strong>Call us:</strong> +1 (555) 123-4567
             <br />
-            <strong>Email:</strong> donations@hopehaven.org
+            <strong>Email:</strong> donations@cainsfundation.com
           </p>
         </div>
       </CardContent>
