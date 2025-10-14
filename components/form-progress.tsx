@@ -36,14 +36,14 @@ export function FormProgress({ steps, currentStep, isSubmitting = false, isCompl
         {steps.map((step, index) => {
           const stepNumber = index + 1
           const isActive = stepNumber === currentStep
-          const isCompleted = stepNumber < currentStep || (isCompleted && stepNumber <= steps.length)
+          const isStepCompleted = stepNumber < currentStep || (isCompleted && stepNumber <= steps.length)
           const isPending = stepNumber > currentStep
 
           return (
             <div key={step} className="flex flex-col items-center space-y-2">
               <div className={`
                 w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-all duration-300
-                ${isCompleted 
+                ${isStepCompleted 
                   ? 'bg-primary text-primary-foreground' 
                   : isActive 
                     ? 'bg-primary/20 text-primary border-2 border-primary' 
@@ -52,7 +52,7 @@ export function FormProgress({ steps, currentStep, isSubmitting = false, isCompl
               `}>
                 {isSubmitting && isActive ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
-                ) : isCompleted ? (
+                ) : isStepCompleted ? (
                   <CheckCircle className="h-4 w-4" />
                 ) : (
                   <Circle className="h-4 w-4" />
@@ -60,7 +60,7 @@ export function FormProgress({ steps, currentStep, isSubmitting = false, isCompl
               </div>
               <span className={`
                 text-xs text-center max-w-20 transition-colors duration-300
-                ${isActive || isCompleted ? 'text-foreground font-medium' : 'text-muted-foreground'}
+                ${isActive || isStepCompleted ? 'text-foreground font-medium' : 'text-muted-foreground'}
               `}>
                 {step}
               </span>
