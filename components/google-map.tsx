@@ -35,7 +35,8 @@ export function GoogleMap({
           libraries: ['places']
         })
         
-        const { Map } = await loader.importLibrary('maps')
+        await loader.load()
+        const { Map } = await google.maps.importLibrary('maps')
         
         if (mapRef.current) {
           const map = new Map(mapRef.current, {
@@ -55,7 +56,7 @@ export function GoogleMap({
           })
 
           // Add a marker for the location
-          const { Marker } = await loader.importLibrary('marker')
+          const { Marker } = await google.maps.importLibrary('marker')
           const marker = new Marker({
             position: center,
             map,
@@ -64,7 +65,7 @@ export function GoogleMap({
           })
 
           // Add info window
-          const { InfoWindow } = await loader.importLibrary('maps')
+          const { InfoWindow } = await google.maps.importLibrary('maps')
           const infoWindow = new InfoWindow({
             content: `
               <div style="padding: 10px; max-width: 200px;">
