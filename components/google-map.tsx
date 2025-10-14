@@ -33,32 +33,6 @@ export function GoogleMap({
         return
       }
 
-      try {
-        // Load Google Maps API script
-        if (!window.google) {
-          const script = document.createElement('script')
-          script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&v=weekly`
-          script.async = true
-          script.defer = true
-          
-          script.onload = () => {
-            initializeMap()
-          }
-          
-          script.onerror = () => {
-            console.error('Failed to load Google Maps script')
-            showFallbackContent()
-          }
-          
-          document.head.appendChild(script)
-        } else {
-          initializeMap()
-        }
-      } catch (error) {
-        console.error('Error loading Google Maps:', error)
-        showFallbackContent()
-      }
-      
       const initializeMap = () => {
         if (!mapRef.current || !window.google) return
         
@@ -100,6 +74,32 @@ export function GoogleMap({
 
         // Open info window by default
         infoWindow.open(map, marker)
+      }
+
+      try {
+        // Load Google Maps API script
+        if (!window.google) {
+          const script = document.createElement('script')
+          script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&v=weekly`
+          script.async = true
+          script.defer = true
+          
+          script.onload = () => {
+            initializeMap()
+          }
+          
+          script.onerror = () => {
+            console.error('Failed to load Google Maps script')
+            showFallbackContent()
+          }
+          
+          document.head.appendChild(script)
+        } else {
+          initializeMap()
+        }
+      } catch (error) {
+        console.error('Error loading Google Maps:', error)
+        showFallbackContent()
       }
     }
 
