@@ -1,7 +1,13 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { Loader } from '@googlemaps/js-api-loader'
+
+// Declare global google object
+declare global {
+  interface Window {
+    google: any
+  }
+}
 
 interface GoogleMapProps {
   center?: { lat: number; lng: number }
@@ -28,61 +34,72 @@ export function GoogleMap({
       }
 
       try {
-        // Initialize the Google Maps API with the API key
-        const loader = new Loader({
-          apiKey,
-          version: 'weekly',
-          libraries: ['places']
-        })
-        
-        await loader.load()
-        const { Map } = await google.maps.importLibrary('maps')
-        
-        if (mapRef.current) {
-          const map = new Map(mapRef.current, {
-            center,
-            zoom,
-            mapTypeControl: true,
-            streetViewControl: true,
-            fullscreenControl: true,
-            zoomControl: true,
-            styles: [
-              {
-                featureType: 'poi',
-                elementType: 'labels',
-                stylers: [{ visibility: 'off' }]
-              }
-            ]
-          })
-
-          // Add a marker for the location
-          const { Marker } = await google.maps.importLibrary('marker')
-          const marker = new Marker({
-            position: center,
-            map,
-            title: 'Cains Foundation',
-            animation: google.maps.Animation.DROP
-          })
-
-          // Add info window
-          const { InfoWindow } = await google.maps.importLibrary('maps')
-          const infoWindow = new InfoWindow({
-            content: `
-              <div style="padding: 10px; max-width: 200px;">
-                <h3 style="margin: 0 0 8px 0; color: #1f2937; font-weight: bold;">Cains Foundation</h3>
-                <p style="margin: 0 0 4px 0; color: #6b7280; font-size: 14px;">123 Hope Street</p>
-                <p style="margin: 0 0 4px 0; color: #6b7280; font-size: 14px;">Compassion City, CC 12345</p>
-                <p style="margin: 0; color: #6b7280; font-size: 14px;">United States</p>
-              </div>
-            `
-          })
-
-          // Open info window by default
-          infoWindow.open(map, marker)
+        // Load Google Maps API script
+        if (!window.google) {
+          const script = document.createElement('script')
+          script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&libraries=places&v=weekly`
+          script.async = true
+          script.defer = true
+          
+          script.onload = () => {
+            initializeMap()
+          }
+          
+          script.onerror = () => {
+            console.error('Failed to load Google Maps script')
+            showFallbackContent()
+          }
+          
+          document.head.appendChild(script)
+        } else {
+          initializeMap()
         }
       } catch (error) {
         console.error('Error loading Google Maps:', error)
         showFallbackContent()
+      }
+      
+      const initializeMap = () => {
+        if (!mapRef.current || !window.google) return
+        
+        const map = new google.maps.Map(mapRef.current, {
+          center,
+          zoom,
+          mapTypeControl: true,
+          streetViewControl: true,
+          fullscreenControl: true,
+          zoomControl: true,
+          styles: [
+            {
+              featureType: 'poi',
+              elementType: 'labels',
+              stylers: [{ visibility: 'off' }]
+            }
+          ]
+        })
+
+        // Add a marker for the location
+        const marker = new google.maps.Marker({
+          position: center,
+          map,
+          title: 'Cains Foundation',
+          animation: google.maps.Animation.DROP
+        })
+
+        // Add info window
+        const infoWindow = new google.maps.InfoWindow({
+          content: `
+            <div style="padding: 10px; max-width: 200px;">
+              <h3 style="margin: 0 0 8px 0; color: #1f2937; font-weight: bold;">Cains Foundation</h3>
+              <p style="margin: 0 0 4px 0; color: #6b7280; font-size: 14px;">123 Hope Street</p>
+              <p style="margin: 0 0 4px 0; color: #6b7280; font-size: 14px;">Compassion City, CC 12345</p>
+              <p style="margin: 0; color: #6b7280; font-size: 14px;">United States</p>
+            </div>
+          `
+        })
+
+        // Open info window by default
+        infoWindow.open(map, marker)
       }
     }
 
