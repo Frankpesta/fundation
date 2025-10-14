@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -11,6 +11,9 @@ import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Textarea } from "@/components/ui/textarea"
 import { Heart, Star, Crown, CheckCircle } from "lucide-react"
+import { sendMembershipEmail, initEmailJS } from "@/lib/emailjs"
+import { toast } from "sonner"
+import { toastUtils, handleFormError, handleFormSuccess } from "@/lib/toast-utils"
 
 const membershipSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -76,6 +79,11 @@ export function MembershipForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
+  // Initialize EmailJS on component mount
+  useEffect(() => {
+    initEmailJS()
+  }, [])
+
   const {
     register,
     handleSubmit,
@@ -95,12 +103,38 @@ export function MembershipForm() {
   const onSubmit = async (data: MembershipFormData) => {
     setIsSubmitting(true)
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000))
-    
-    console.log("Membership form submitted:", data)
-    setIsSubmitted(true)
-    setIsSubmitting(false)
+    // Show loading toast
+    const loadingToast = toastUtils.loading.submitting("membership application")
+
+    try {
+      const result = await sendMembershipEmail(data)
+
+      if (result.success) {
+        // Dismiss loading toast
+        toast.dismiss(loadingToast)
+        
+        // Show success notification with membership tier
+        handleFormSuccess("membership", data)
+        
+        // Set submitted state
+        setIsSubmitted(true)
+        
+        // Show additional info toast
+        setTimeout(() => {
+          toastUtils.info.emailSent()
+        }, 2000)
+      } else {
+        throw new Error("Failed to send email")
+      }
+    } catch (error) {
+      // Dismiss loading toast
+      toast.dismiss(loadingToast)
+      
+      // Handle error with enhanced feedback
+      handleFormError(error, "membership")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   if (isSubmitted) {

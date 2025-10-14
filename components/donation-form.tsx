@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
@@ -11,27 +11,49 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { toast } from "sonner"
-import { Heart, DollarSign, Loader2, Calendar, CreditCard } from "lucide-react"
+import { Heart, DollarSign, Loader2, Calendar, CreditCard, Building, Smartphone, Shield, Coins } from "lucide-react"
+import { sendDonationEmail, initEmailJS } from "@/lib/emailjs"
+import { toastUtils, handleFormError, handleFormSuccess } from "@/lib/toast-utils"
 
 const donationSchema = z.object({
   donationType: z.enum(["one-time", "monthly"], {
     message: "Please select a donation type",
   }),
   fullName: z.string().min(2, "Name must be at least 2 characters").max(100, "Name is too long"),
-  amount: z.number().min(1, "Amount must be greater than $0").max(10000, "Amount cannot exceed $10,000"),
+  amount: z.number().min(100, "Minimum donation amount is $100").max(10000, "Amount cannot exceed $10,000"),
   phoneNumber: z.string().min(10, "Please enter a valid phone number").max(20, "Phone number is too long"),
   email: z.string().email("Please enter a valid email address"),
+  paymentMethod: z.enum(["credit-card", "bank-transfer", "mobile-money", "paypal", "cashapp", "btc", "usdt", "eth", "bnb"], {
+    message: "Please select a payment method",
+  }),
   message: z.string().max(500, "Message is too long").optional(),
 })
 
 type DonationFormData = z.infer<typeof donationSchema>
 
-const presetAmounts = [25, 50, 100, 250, 500]
+const presetAmounts = [100, 250, 500, 1000, 2500]
+
+const paymentMethods = [
+  { value: "credit-card", label: "Credit/Debit Card", icon: CreditCard },
+  { value: "bank-transfer", label: "Bank Transfer", icon: Building },
+  { value: "mobile-money", label: "Mobile Money", icon: Smartphone },
+  { value: "paypal", label: "PayPal", icon: Shield },
+  { value: "cashapp", label: "CashApp", icon: DollarSign },
+  { value: "btc", label: "Bitcoin (BTC)", icon: Coins },
+  { value: "usdt", label: "USDT", icon: Coins },
+  { value: "eth", label: "Ethereum (ETH)", icon: Coins },
+  { value: "bnb", label: "BNB", icon: Coins },
+]
 
 export function DonationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [selectedAmount, setSelectedAmount] = useState<number | null>(null)
   const [customAmount, setCustomAmount] = useState("")
+
+  // Initialize EmailJS on component mount
+  useEffect(() => {
+    initEmailJS()
+  }, [])
 
   const {
     register,
@@ -67,31 +89,38 @@ export function DonationForm() {
 
   const onSubmit = async (data: DonationFormData) => {
     setIsSubmitting(true)
+    
+    // Show loading toast
+    const loadingToast = toastUtils.loading.submitting("donation")
 
     try {
-      // Initialize EmailJS (you would need to set up your EmailJS account)
-      const templateParams = {
-        donation_type: data.donationType,
-        full_name: data.fullName,
-        amount: data.amount,
-        phone_number: data.phoneNumber,
-        email: data.email,
-        message: data.message || "No message provided",
-        to_email: "donations@hopehaven.org", // NGO email
+      const result = await sendDonationEmail(data)
+
+      if (result.success) {
+        // Dismiss loading toast
+        toast.dismiss(loadingToast)
+        
+        // Show success notification with amount
+        handleFormSuccess("donation", data)
+        
+        // Reset form
+        reset()
+        setSelectedAmount(null)
+        setCustomAmount("")
+        
+        // Show additional info toast
+        setTimeout(() => {
+          toastUtils.info.emailSent()
+        }, 2000)
+      } else {
+        throw new Error("Failed to send email")
       }
-
-      // Simulate email sending (replace with actual EmailJS implementation)
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-
-      toast.success("Thank you for your generous donation! We will contact you soon with payment details.", {
-        duration: 5000,
-      })
-
-      reset()
-      setSelectedAmount(null)
-      setCustomAmount("")
     } catch (error) {
-      toast.error("Something went wrong. Please try again or contact us directly.")
+      // Dismiss loading toast
+      toast.dismiss(loadingToast)
+      
+      // Handle error with enhanced feedback
+      handleFormError(error, "donation")
     } finally {
       setIsSubmitting(false)
     }
@@ -161,11 +190,11 @@ export function DonationForm() {
               <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="number"
-                placeholder="Enter custom amount"
+                placeholder="Enter custom amount (min $100)"
                 value={customAmount}
                 onChange={(e) => handleCustomAmountChange(e.target.value)}
                 className="pl-10 glass-subtle focus:glass-card transition-all duration-300"
-                min="1"
+                min="100"
                 max="10000"
               />
             </div>
@@ -214,6 +243,39 @@ export function DonationForm() {
               type="email"
             />
             {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
+          </div>
+
+          {/* Payment Method */}
+          <div className="space-y-3">
+            <Label className="text-base font-medium">Payment Method *</Label>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {paymentMethods.map((method) => {
+                const Icon = method.icon
+                return (
+                  <div key={method.value} className="relative">
+                    <input
+                      type="radio"
+                      id={method.value}
+                      value={method.value}
+                      {...register("paymentMethod")}
+                      className="sr-only"
+                    />
+                    <label
+                      htmlFor={method.value}
+                      className={`flex items-center space-x-2 p-3 border rounded-lg cursor-pointer transition-all duration-300 ${
+                        watch("paymentMethod") === method.value
+                          ? "border-primary bg-primary/5"
+                          : "border-border glass-subtle hover:glass-card"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 text-muted-foreground" />
+                      <span className="text-sm font-medium">{method.label}</span>
+                    </label>
+                  </div>
+                )
+              })}
+            </div>
+            {errors.paymentMethod && <p className="text-sm text-destructive">{errors.paymentMethod.message}</p>}
           </div>
 
           {/* Message */}

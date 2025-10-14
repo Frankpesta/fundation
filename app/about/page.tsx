@@ -93,9 +93,9 @@ export default function AboutPage() {
                       Support Our Mission
                     </Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg">
+                  {/* <Button asChild variant="outline" size="lg">
                     <Link href="/get-involved">Join Our Team</Link>
-                  </Button>
+                  </Button> */}
                 </div>
               </div>
               <div className="relative">
