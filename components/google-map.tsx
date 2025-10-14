@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { setOptions, importLibrary } from '@googlemaps/js-api-loader'
+import { Loader } from '@googlemaps/js-api-loader'
 
 interface GoogleMapProps {
   center?: { lat: number; lng: number }
@@ -27,14 +27,15 @@ export function GoogleMap({
         return
       }
 
-      // Set the API key and options
-      setOptions({
-        apiKey,
-        version: 'weekly'
-      })
-
       try {
-        const { Map } = await importLibrary('maps')
+        // Initialize the Google Maps API with the API key
+        const loader = new Loader({
+          apiKey,
+          version: 'weekly',
+          libraries: ['places']
+        })
+        
+        const { Map } = await loader.importLibrary('maps')
         
         if (mapRef.current) {
           const map = new Map(mapRef.current, {
@@ -54,7 +55,7 @@ export function GoogleMap({
           })
 
           // Add a marker for the location
-          const { Marker } = await importLibrary('marker')
+          const { Marker } = await loader.importLibrary('marker')
           const marker = new Marker({
             position: center,
             map,
@@ -63,7 +64,7 @@ export function GoogleMap({
           })
 
           // Add info window
-          const { InfoWindow } = await importLibrary('maps')
+          const { InfoWindow } = await loader.importLibrary('maps')
           const infoWindow = new InfoWindow({
             content: `
               <div style="padding: 10px; max-width: 200px;">
